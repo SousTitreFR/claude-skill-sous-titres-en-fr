@@ -47,7 +47,7 @@ def test_credit_conserve_echappe_aux_autres_controles() -> None:
 
 def test_replique_avec_correct_by_n_est_pas_un_credit() -> None:
     original = REPLIQUE_EN + bloc2("That's correct, by the way.")
-    assert SANS_ERREUR in run_check(original, REPLIQUE_FR + bloc2("C'est exact, au fait."))
+    assert SANS_ERREUR in run_check(original, REPLIQUE_FR + bloc2("C’est exact, au fait."))
 
 
 PUB = bloc2("Advertise your product or brand here", "contact www.OpenSubtitles.org today")
@@ -79,7 +79,28 @@ def test_en_guillemets_courbes_sont_signales() -> None:
 
 
 def test_sans_option_en_les_regles_francaises_restent() -> None:
-    grade = bloc2("J'ai dit à l'Agent Gibbs de regarder.")
+    grade = bloc2("J’ai dit à l’Agent Gibbs de regarder.")
+    assert 'majuscule suspecte' in run_check(REPLIQUE_EN + grade, REPLIQUE_FR + grade)
+
+
+def test_fr_apostrophe_droite_est_signalee() -> None:
+    droite = bloc2("C'est exact.")
+    assert 'typo interdite' in run_check(REPLIQUE_EN + droite, REPLIQUE_FR + droite)
+
+
+def test_fr_apostrophe_courbe_ne_declenche_rien() -> None:
+    courbe = bloc2("C’est l’agent Gibbs.")
+    assert SANS_ERREUR in run_check(REPLIQUE_EN + courbe, REPLIQUE_FR + courbe)
+
+
+def test_en_apostrophe_droite_gardee_courbe_signalee() -> None:
+    droite, courbe = bloc2("I don't know."), bloc2("I don’t know.")
+    assert SANS_ERREUR in run_check(REPLIQUE_EN + droite, REPLIQUE_EN + droite, '--en')
+    assert 'typo interdite' in run_check(REPLIQUE_EN + courbe, REPLIQUE_EN + courbe, '--en')
+
+
+def test_fr_majuscule_a_commissaire_est_signalee() -> None:
+    grade = bloc2("On a vu le Commissaire Ruiz.")
     assert 'majuscule suspecte' in run_check(REPLIQUE_EN + grade, REPLIQUE_FR + grade)
 
 

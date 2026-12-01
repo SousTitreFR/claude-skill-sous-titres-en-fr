@@ -12,7 +12,7 @@ Dans tous les cas, le résultat est :
 
 - **lisible** : 40 caractères par ligne et 2 lignes par bloc au maximum, sans couper un groupe de mots ;
 - **propre** : aucune interjection (Oh, Hé, Euh…), aucun nom de locuteur, aucune didascalie ni note de musique, aucune publicité (type OpenSubtitles) ; les crédits du sous-titre sont conservés ;
-- **à la typographie attendue** : guillemets et apostrophes droits, et minuscules aux grades en français ;
+- **à la typographie attendue** : guillemets droits ; en français, apostrophes courbes (`’`) et minuscules aux grades ; en anglais, apostrophes droites (`'`) ;
 - **une réplique par ligne** : dans un dialogue, chaque locuteur a sa ligne et son tiret ;
 - **synchronisé** : timecodes inchangés, blocs vidés supprimés puis renumérotés.
 
@@ -62,8 +62,8 @@ Après un nettoyage, Claude termine par un compte rendu : blocs supprimés et mo
 | Anglais | À éviter | Résultat |
 | :--- | :--- | :--- |
 | Oh, it's fine! | Oh, ça va ! | Ça va ! |
-| Are you trying to tell me he is dead? | Tu essaies de me dire qu'il est mort ? | Tu me dis qu'il est mort ? |
-| Hey, Curry. | C'est Curry. | Salut, Curry. |
+| Are you trying to tell me he is dead? | Tu essaies de me dire qu’il est mort ? | Tu me dis qu’il est mort ? |
+| Hey, Curry. | C’est Curry. | Salut, Curry. |
 | but I don't think that's why you're here. | mais je ne crois pas que ce soit pour ça. | mais je ne crois pas que ce soit pour ça que vous êtes là. |
 
 `sous-titres-nettoyage-fr` :
@@ -73,7 +73,7 @@ Après un nettoyage, Claude termine par un compte rendu : blocs supprimés et mo
 | Oh, ma chérie. | Ma chérie. |
 | ENSEMBLE : Non. | Non. |
 | [rires] Ouais, je sais. | Oui, je sais. |
-| J'ai dit à l'Agent Gibbs « de regarder ». | J'ai dit à l'agent Gibbs "de regarder". |
+| J'ai dit à l'Agent Gibbs « de regarder ». | J’ai dit à l’agent Gibbs "de regarder". |
 
 `sous-titres-nettoyage-en` :
 

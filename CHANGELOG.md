@@ -2,6 +2,22 @@
 
 Évolutions de la skill. Numérotation [SemVer](https://semver.org/lang/fr/) : correctif → 1.0.**1**, nouvelle règle → 1.**1**.0, changement de comportement majeur → **2**.0.0.
 
+## [2.0.0] - 2026-12-01
+
+Alignement sur la dernière version du prompt d'origine et de son guide de style.
+
+### Modifié
+- **Apostrophes courbes en français.** `sous-titres-en-fr` et `sous-titres-nettoyage-fr` écrivent maintenant l'apostrophe typographique `’` (T’es, J’ai, l’agent), et plus l'apostrophe droite `'`. `check.py` signale l'apostrophe droite comme « typo interdite » en français, et l'apostrophe courbe en anglais (`--en`) : `sous-titres-nettoyage-en` garde l'apostrophe droite. Les blocs de crédits ne sont pas concernés. Un fichier produit par une version antérieure ne passe donc plus le contrôle.
+- Exemple de style de `sous-titres-en-fr` repris du guide de référence : « À élucider leur mort en petite maligne. ». Les modèles du guide qui perdent une information (prénom, sous-entendu, lieu), ou qui condensent alors que la traduction complète tient en 2 × 40 caractères, ne sont pas repris : la fidélité du sens reste prioritaire.
+
+### Ajouté
+- Glossaire de `sous-titres-en-fr` : partner, Boss, Mom, Dad, Miss, My God, Theory, MO, BAU, Rangers, Scout, D.C., L.A.
+- Minuscules à « commissaire » et « enquêteur / enquêtrice » hors début de phrase, dans les deux skills françaises et dans `check.py` (« majuscule suspecte »).
+- Règles de réduction dans `sous-titres-en-fr` : question directe (« Tu l’as vu ? », jamais « Est-ce que »), présentatifs « There is / There are » rendus par « Voilà » / « Il y a » ou par une tournure directe, « I'm going to » → « Je vais » ou futur simple, « Look » parmi les mots vides. « I think that » se garde, sauf si le bloc ne tient pas.
+
+### Corrigé
+- L'exemple « Yeah, wife died on the floor... » perdait le lieu, ce que la règle de fidélité du sens interdit. Il donne maintenant « Sa femme est morte par terre... ».
+
 ## [1.7.0] - 2026-11-27
 
 ### Ajouté

@@ -44,17 +44,18 @@ EN = '--en' in sys.argv  # résultat en anglais (sous-titres-nettoyage-en)
 INTERJ_EN = r"(?:U+h+-(?:oh|huh|uh)|(?:M+|H|U)m+-hm+|Nuh-uh|Oh-oh|Ahem|Oops|Whoops|Phew|Whew|Whoa|Wow|Ugh+|Huh|Shh+|Ooh+|Aw+|Ow+|Er+m?|U+h*m+|U+h+|H+m+|M+m+|O+h+|A+h+|Eh)"
 INTERJ_FR = r"(?:Ah|Chut|Eh|Euh|Han-han|Ho|Hum-hum|Hum|Hé|Oh-oh|Oh|Ouf|Ouh|Ouille|Oups|Whoa|Wouah|Wow)"
 INTERJ = INTERJ_EN if EN else INTERJ_FR
-TITRES = r'(Agent|Agents|Chef|Patron|Maman|Papa)'
+TYPO = r"[«»“”‘’]" if EN else r"[«»“”‘']"  # apostrophe : droite en anglais, courbe en français
+TITRES = r'(Agent|Agents|Chef|Patron|Maman|Papa|Commissaire|Enquêteur|Enquêtrice)'
 DEUX_REPLIQUES = r'^-.*[.!?…"]\s+-\s*\S'  # « - Oui. - Je suis là. » sur une seule ligne
 CHECKS = [  # (catégorie, test sur une ligne sans balises)
     ('deux répliques sur une ligne', lambda l: re.match(DEUX_REPLIQUES, l)),
     ('plus de 40 car.', lambda l: len(l) > 40),
-    ('typo interdite', lambda l: re.search(r'[«»“”‘’]', l)),
+    ('typo interdite', lambda l: re.search(TYPO, l)),
     ('mot interdit', lambda l: re.search(r'\b(ouais|détective|méchant)\b', l, re.I)),
     ('interjection', lambda l: re.search(rf"(?<![\w-]){INTERJ}(?![\w-])\s*[,!.?…]|^-?\s*{INTERJ}\s*$", l)),
     ('notes de musique seules', lambda l: l and re.fullmatch(r'-?\s*[♪#\s]*', l)),
     ('publicité ?', lambda l: re.search(PUB, l, re.I)),
-    ('nom de locuteur ?', lambda l: re.match(r"^-?\s*[A-ZÀ-Ý][\w'-]*(?:\s[\w'-]+)?\s?:\s", l)),
+    ('nom de locuteur ?', lambda l: re.match(r"^-?\s*[A-ZÀ-Ý][\w'’-]*(?:\s[\w'’-]+)?\s?:\s", l)),
     ('didascalie ?', lambda l: re.search(r'[\[\]]|\([^)]*\)', l)),
     ('majuscule suspecte', lambda l: re.search(rf"(?<![.!?]\s)(?<!^)\b{TITRES}\b", l) and not re.match(rf'^-?\s*{TITRES}\b', l)),
 ]
