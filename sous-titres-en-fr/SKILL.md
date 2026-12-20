@@ -1,5 +1,5 @@
 ---
-name: "sous-titres-en-fr"
+name: sous-titres-en-fr
 description: "Adapter des sous-titres de l'anglais vers le français (texte collé ou fichier .srt) avec concision extrême, 40 car./ligne et typographie française stricte."
 metadata:
   version: "2.0.0"

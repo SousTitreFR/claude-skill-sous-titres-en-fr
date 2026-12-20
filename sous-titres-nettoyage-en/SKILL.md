@@ -1,5 +1,5 @@
 ---
-name: "sous-titres-nettoyage-en"
+name: sous-titres-nettoyage-en
 description: "Nettoyer des sous-titres en anglais (VO, texte collé ou fichier .srt) sans les traduire : suppression des interjections et des éléments pour sourds et malentendants, correction des fautes d'orthographe et des erreurs d'OCR, 40 car./ligne, guillemets et apostrophes droits."
 metadata:
   version: "2.0.0"
