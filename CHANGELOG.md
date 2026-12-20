@@ -2,6 +2,11 @@
 
 Évolutions de la skill. Numérotation [SemVer](https://semver.org/lang/fr/) : correctif → 1.0.**1**, nouvelle règle → 1.**1**.0, changement de comportement majeur → **2**.0.0.
 
+## [2.0.1] - 2026-12-20
+
+### Corrigé
+- Compatibilité avec les compétences Gemini : le champ `name` des trois `SKILL.md` n'est plus entre guillemets, car Gemini le refusait (« Le nom de la compétence n'est pas valide »). Aucun effet côté Claude.
+
 ## [2.0.0] - 2026-12-01
 
 Alignement sur la dernière version du prompt d'origine et de son guide de style.
